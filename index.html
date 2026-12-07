@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4b2fc4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Pickup & Delivery CRM</title>
 <style>
 :root{--bg:#f1eefb;--card:#fff;--tx:#1d1340;--mu:#6b6488;--bd:#e3def2;--pr:#4b2fc4;--ok:#1a7f4b;--bad:#c0392b;--wa:#b26a00;--in:#f1eefb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -55,13 +58,85 @@ th{color:var(--mu);font-size:12px;text-transform:uppercase}
 tr.cl{cursor:pointer}tr.cl:hover td{background:var(--in)}
 .dn{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px}
 .pd{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:4px}.pd a{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pr)}.pd button{padding:2px 8px}
+
+/* ===== responsive: tablet + mobile ===== */
+html{-webkit-text-size-adjust:100%}
+body{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.tw{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.hb>div:first-child{flex-wrap:wrap}
+#toast{left:50%;right:auto;top:auto;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));max-width:92vw;white-space:normal;text-align:center}
+.lg{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.lg .card{width:100%;max-width:340px;margin:0}
+.lg input{width:100%;margin:8px 0 10px}
+.lg button{width:100%}
+.lg .er{color:var(--bad);font-size:13px;min-height:18px}
+/* grid children must be allowed to shrink so wide charts/tables scroll inside their own box */
+.r2{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.r2>*,.kg>*,.grid>*{min-width:0}
+/* tablet */
+@media (max-width:1024px){
+ body{padding-top:12px;padding-bottom:16px}
+ .r2{grid-template-columns:minmax(0,1fr)}
+ .vrow{grid-template-columns:repeat(2,1fr)}
+ .tabs{display:flex;gap:6px;flex-wrap:wrap}
+ .tabs button{padding:10px 14px}
+ input,select,button{min-height:42px}
+ .chip{min-height:38px;padding:8px 14px}
+}
+/* phone */
+@media (max-width:640px){
+ body{padding-top:10px;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px));font-size:14px}
+ h1{font-size:17px}
+ .top{gap:6px}
+ .top .sp{display:none}
+ .top>h1{flex:1 1 100%}
+ .top>input[type=date],.top>input[type=month]{flex:1 1 140px}
+ .top.dlrow>button{flex:1 1 auto}
+ .top.dlrow #st{flex:1 1 auto}
+ .top.dlrow .mu:not(#st){display:none}
+ .top.dlrow>input[type=month]{flex:1 1 120px}
+ /* bottom tab bar */
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--card);border-top:1px solid var(--bd);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+ .tabs button{border:0;border-radius:10px;background:transparent;font-size:11.5px;line-height:1.15;padding:8px 2px;min-height:48px;white-space:normal}
+ .tabs button.on{background:var(--pr);color:#fff}
+ #toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .k b{font-size:20px}
+ .kg{grid-template-columns:repeat(2,1fr);gap:8px}
+ .kc{padding:10px 10px 10px 14px}.kc b{font-size:22px}
+ .vrow{grid-template-columns:1fr 1fr}
+ .two{grid-template-columns:1fr 100px}
+ .add{grid-template-columns:1fr 1fr}.add button{grid-column:1/-1}
+ .vh{padding:10px;border-radius:12px}
+ .card{padding:12px;border-radius:14px}
+ .hero{padding:14px;border-radius:14px}.hero h2{font-size:17px}
+ .c .t{font-size:15px}
+ .chips{gap:6px}
+ .chips>input,.chips>select{flex:1 1 130px}
+ .chips>span[style*="flex:1"]{flex:1 1 100%!important;height:0}
+ table{font-size:13px}
+ th,td{padding:7px 8px}
+ .tw th:first-child,.tw td:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--bd)}
+ .tw .tot td:first-child{background:var(--in)}
+ .dn{gap:14px}
+ h3{font-size:15px}
+}
+@media (pointer:coarse){
+ button.x{padding:8px 10px}
+ .pd button{padding:6px 12px}
+ input,select{font-size:16px}
+ .chip{font-size:14px}
+}
+@media (max-width:360px){.tabs button{font-size:10.5px}}
+@media print{.tabs,.top{display:none}}
 </style></head><body>
 <div class="top">
   <h1>Pickup &amp; Delivery CRM</h1><div class="sp"></div>
   <input type="date" id="dt">
   <span class="tabs"><button id="t1" class="on">Tracker</button> <button id="t2">Pending summary</button> <button id="t3">Analytics</button> <button id="t4">Vehicle analytics</button></span>
 </div>
-<div class="top"><span class="mu" id="st">Connecting...</span><span class="mu">&#11015; Download CSV:</span><button class="g" onclick="dl('day')">This date</button><input type="month" id="mo"><button class="g" onclick="dl('month')">This month</button><button class="g" onclick="dl('all')">All data</button></div>
+<div class="top dlrow"><span class="mu" id="st">Connecting...</span><span class="mu">&#11015; Download CSV:</span><button class="g" onclick="dl('day')">This date</button><input type="month" id="mo"><button class="g" onclick="dl('month')">This month</button><button class="g" onclick="dl('all')">All data</button><button class="g" onclick="logout()">Logout</button></div>
 <div id="app"></div>
 <script>
 var KEY="pdcrm:",D,date,tab=1;
@@ -137,7 +212,7 @@ function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'
 function ago(k){var d=new Date();d.setDate(d.getDate()-k);return ymd(d)}
 function sa2(f,v){if(f==='f')AF=v;else if(f==='t')AT=v;else if(f==='m')AMD=v;else if(f==='c')AC=(AC===v?'':v);else if(f==='g')AG=v;else if(f==='cs')AC=v;else if(f==='r'){AF=v==='all'?'':ago(+v-1);AT=''}else AS=(AS===v?'':v);render()}
 function jc2(f,v){return 'sa2(&quot;'+f+'&quot;,&quot;'+esc(v)+'&quot;)'}
-function tip(e,t){var el=$('#tip');if(!el){el=document.createElement('div');el.id='tip';el.className='tip';document.body.appendChild(el)}if(!t){el.style.display='none';return}el.innerHTML=t;el.style.display='block';el.style.left=Math.min(e.clientX+12,innerWidth-190)+'px';el.style.top=(e.clientY+14)+'px'}
+function tip(e,t){var el=$('#tip');if(!el){el=document.createElement('div');el.id='tip';el.className='tip';document.body.appendChild(el)}if(!t){el.style.display='none';return}el.innerHTML=t;el.style.display='block';var w=el.offsetWidth||190,h=el.offsetHeight||70,x=Math.max(8,Math.min(e.clientX+12,innerWidth-w-8)),y=e.clientY+14;if(y+h>innerHeight-8)y=Math.max(8,e.clientY-h-14);el.style.left=x+'px';el.style.top=y+'px';if(window.matchMedia&&matchMedia('(hover:none)').matches){clearTimeout(tip.t);tip.t=setTimeout(function(){el.style.display='none'},2500)}}
 function days2(){var r=[],cs={},am={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(KEY)!==0)continue;var p;try{p=JSON.parse(localStorage.getItem(k))}catch(e){continue}if(!p||!p.s)continue;var o={d:k.slice(KEY.length),n:0,pk:0,dl:0,pb:0,db:0,s:[]};p.s.forEach(function(s){if(s.city)cs[s.city]=1;if(s.am)am[s.am]=1;if(AC&&s.city!==AC)return;if(AG&&s.am!==AG)return;o.n++;o.s.push(s);if(s.pk==='Picked')o.pk++;if(s.dl==='Delivered')o.dl++;o.pb+=n(s.pb);o.db+=n(s.db)});o.df=o.pb-o.db;if(o.n)r.push(o)}r.sort(function(a,b){return a.d<b.d?-1:1});return{r:r,cs:Object.keys(cs).sort(),am:Object.keys(am).sort()}}
 function analytics2(){var X=days2(),L=X.r.filter(function(x){return(!AF||x.d>=AF)&&(!AT||x.d<=AT)}),cnt=AMD==='count',T={n:0,pk:0,dl:0,pb:0,db:0},cm={},lm={};
 L.forEach(function(x){T.n+=x.n;T.pk+=x.pk;T.dl+=x.dl;T.pb+=x.pb;T.db+=x.db;x.s.forEach(function(s){var c=s.city||'-',o=cm[c]=cm[c]||{n:0,pk:0,pb:0,db:0};o.n++;if(s.pk==='Picked')o.pk++;o.pb+=n(s.pb);o.db+=n(s.db);var q=lm[s.code]=lm[s.code]||{code:s.code,loc:s.loc,city:s.city,am:s.am,n:0,pk:0,pb:0,db:0};q.n++;if(s.pk==='Picked')q.pk++;q.pb+=n(s.pb);q.db+=n(s.db)})});
@@ -168,9 +243,9 @@ var LA=[];
 function refreshK(){var k=$('#kp');if(k)k.innerHTML=kpis()}
 function refreshCard(id){var s=D.s.filter(function(x){return x.id===id})[0],c=$('#c_'+id);if(!s||!c)return;var df=diff(s),pk=s.pk==='Picked';c.className='c '+(pk&&s.dl==='Delivered'&&df===0?'ok':'');var d=$('#d_'+id);d.className='df '+(df?'p-bad':'p-ok');d.textContent='Difference: '+df+' bags'+(pk&&s.dl!=='Delivered'?' \u00b7 WH pending':'');var b=$('#p_'+id);b.style.background=pk?'var(--ok)':'';b.className=pk?'':'g';b.textContent=pk?'\u2714 Picked':'Picked'}
 function ek(e,vid){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();addS(vid)}}
-function toast(m){var el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='tip';el.style.cssText='left:50%;bottom:24px;top:auto;transform:translateX(-50%)';document.body.appendChild(el)}el.textContent=m;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display='none'},3000)}
+function toast(m){var el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='tip';document.body.appendChild(el)}el.textContent=m;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display='none'},3200)}
 function ask(m,fn){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px';o.innerHTML='<div class="card" style="max-width:340px;margin:0"><p style="margin:0 0 12px;font-weight:600">'+esc(m)+'</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="g" id="n_">Cancel</button><button id="y_" style="background:var(--bad)">Delete</button></div></div>';document.body.appendChild(o);o.querySelector('#n_').onclick=function(){o.remove()};o.querySelector('#y_').onclick=function(){o.remove();fn()}}
-async function dlsave(name,rows){if(rows.length<2){toast('Is period ka data nahi hai');return}var t='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');var d=null;try{d=window.claude&&await window.claude.use('downloads')}catch(e){}if(!d){toast('Download yahan available nahi hai, artifact claude.ai me kholo');return}try{await d.save({filename:name,data:t})}catch(e){if(!e||e.code!=='declined')toast('Download nahi ho paya: '+((e&&(e.message||e.code))||''))}}
+async function dlsave(name,rows){if(rows.length<2){toast('Is period ka data nahi hai');return}var t='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');var b=new Blob([t],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
 function rowsFor(pred){var rows=[['Date','Vehicle No','Driver Name','Driver Number','Location Code','Location','AM','City','Pickup','Bags Picked','WH Delivery','Bags Delivered','Difference']],ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(KEY)===0&&pred(k.slice(KEY.length)))ks.push(k)}ks.sort();ks.forEach(function(k){var p;try{p=JSON.parse(localStorage.getItem(k))}catch(e){return}if(!p||!p.s)return;p.s.forEach(function(s){var v=(p.v||[]).filter(function(x){return x.id===s.vid})[0]||{};rows.push([k.slice(KEY.length),v.vno,v.dn,v.dp,s.code,s.loc,s.am,s.city,s.pk==='Picked'?'Picked':'Pending',n(s.pb),s.dl,n(s.db),n(s.pb)-n(s.db)])})});return rows}
 function dl(m){var mo=$('#mo').value;if(m==='day')dlsave('pickup-crm-'+date+'.csv',rowsFor(function(d){return d===date}));else if(m==='month'){if(!mo){toast('Month select karo');return}dlsave('pickup-crm-'+mo+'.csv',rowsFor(function(d){return d.slice(0,7)===mo}))}else dlsave('pickup-crm-all-data.csv',rowsFor(function(){return true}))}
 function dlA(m){if(!LA||!LA.length){toast('Data nahi hai');return}var g={},ks=[];LA.forEach(function(x){var k=m==='month'?x.d.slice(0,7):x.d;if(!g[k]){g[k]={n:0,pk:0,dl:0,pb:0,db:0};ks.push(k)}var o=g[k];o.n+=x.n;o.pk+=x.pk;o.dl+=x.dl;o.pb+=x.pb;o.db+=x.db});var rows=[[m==='month'?'Month':'Date','Locations','Pickups Done','Pickup Pending','Bags Picked','WH Deliveries','Bags Delivered','Difference']];ks.forEach(function(k){var o=g[k];rows.push([k,o.n,o.pk,o.n-o.pk,o.pb,o.dl,o.db,o.pb-o.db])});dlsave('pickup-analytics-'+m+'-wise.csv',rows)}
@@ -184,7 +259,20 @@ function wr(p,op,data){if(!DBH){toast('Sync nahi ho raha, page reload karo');ret
 function busy(){var a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='SELECT')&&$('#app').contains(a))}
 function after(){load();if(busy())PEND=true;else render()}
 document.addEventListener('focusout',function(){setTimeout(function(){if(PEND&&!busy()){PEND=false;render()}},80)});
-async function initDB(){var st=$('#st');try{DBH=window.claude&&await window.claude.use('db')}catch(e){DBH=null}if(!DBH){st.textContent='Offline (sync nahi)';toast('Shared database connect nahi hua. Artifact claude.ai me sign-in karke kholo.');return}var er=function(e){toast('Sync error: '+((e&&e.code)||''))};DBH.collection('vehicles').onSnapshot(function(s){SV=sn(s.docs,'v');st.innerHTML='Live &#10003;';after()},er);DBH.collection('stops').onSnapshot(function(s){SS=sn(s.docs,'s');st.innerHTML='Live &#10003;';after()},er)}
+/* ===== Vercel backend adapter (Postgres via /api/db, files via /api/upload) ===== */
+var TK='pdcrm_token',LGP=null;
+function TOK(){try{return localStorage.getItem(TK)||''}catch(e){return ''}}
+function logout(){try{localStorage.removeItem(TK)}catch(e){}location.reload()}
+function loginUI(){if(LGP)return LGP;LGP=new Promise(function(ok){var o=document.createElement('div');o.className='lg';o.innerHTML='<div class="card"><h4 style="font-size:18px">Pickup &amp; Delivery CRM</h4><div class="mu">Password daalo</div><input type="password" id="lgp" placeholder="Password" autocomplete="current-password"><div class="er" id="lge"></div><button id="lgb">Login</button></div>';document.body.appendChild(o);var go=async function(){var b=o.querySelector('#lgb'),e=o.querySelector('#lge');b.disabled=true;e.textContent='';try{var r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:o.querySelector('#lgp').value})});var j=await r.json().catch(function(){return{}});if(!r.ok||!j.token){e.textContent=j.error||'Galat password';b.disabled=false;return}try{localStorage.setItem(TK,j.token)}catch(x){}o.remove();LGP=null;ok()}catch(x){e.textContent='Network error';b.disabled=false}};o.querySelector('#lgb').onclick=go;o.querySelector('#lgp').onkeydown=function(ev){if(ev.key==='Enter')go()};setTimeout(function(){var i=o.querySelector('#lgp');if(i)i.focus()},50)});return LGP}
+async function api(path,opt){opt=opt||{};opt.headers=Object.assign({'x-auth':TOK()},opt.headers||{});var r=await fetch(path,opt);if(r.status===401){try{localStorage.removeItem(TK)}catch(e){}await loginUI();opt.headers['x-auth']=TOK();r=await fetch(path,opt)}if(!r.ok){var j={};try{j=await r.json()}catch(e){}throw new Error(j.error||('HTTP '+r.status))}return r}
+function mkDB(){var L={},Q=[],QT=null,inflight=0,lastW=0,sig={},busyP=false,started=false;
+ function flush(){QT=null;var ops=Q.splice(0);if(!ops.length)return;inflight++;lastW=Date.now();api('/api/db',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ops:ops.map(function(o){return o.op})})}).then(function(){ops.forEach(function(o){o.ok()})}).catch(function(e){ops.forEach(function(o){o.no(e)})}).then(function(){inflight--;lastW=Date.now()})}
+ function push(op){return new Promise(function(ok,no){Q.push({op:op,ok:ok,no:no});if(!QT)QT=setTimeout(flush,30)})}
+ async function poll(force){if(busyP||document.hidden&&!force)return;if(inflight>0||Date.now()-lastW<2500)return;busyP=true;try{var r=await api('/api/db'),j=await r.json();if(inflight>0||Date.now()-lastW<2500){busyP=false;return}Object.keys(L).forEach(function(c){var arr=j[c]||[],sg=JSON.stringify(arr);if(sg!==sig[c]){sig[c]=sg;L[c].cb({docs:arr.map(function(d){return{id:d.id,data:function(){return d.data}}})})}else if(!L[c].first){L[c].first=1}});var st=$('#st');if(st)st.innerHTML='Live &#10003;'}catch(e){var st2=$('#st');if(st2)st2.textContent='Offline - retry...';Object.keys(L).forEach(function(c){if(L[c].er)L[c].er(e)})}busyP=false}
+ function start(){if(started)return;started=true;poll(true);setInterval(poll,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll(true)});window.addEventListener('online',function(){poll(true)})}
+ return{collection:function(c){return{onSnapshot:function(cb,er){L[c]={cb:cb,er:er};setTimeout(start,0);return function(){}}}},
+  doc:function(p){var a=p.split('/'),c=a[0],id=a[1];return{set:function(d){return push({t:'set',c:c,id:id,data:d})},update:function(d){return push({t:'update',c:c,id:id,data:d})},delete:function(){return push({t:'delete',c:c,id:id})}}}}}
+async function initDB(){var st=$('#st');if(!TOK())await loginUI();DBH=mkDB();var er=function(e){if(e&&e.message&&e.message.indexOf('HTTP')!==0&&e.message!=='Failed to fetch')toast('Sync error: '+e.message)};DBH.collection('vehicles').onSnapshot(function(s){SV=sn(s.docs,'v');after()},er);DBH.collection('stops').onSnapshot(function(s){SS=sn(s.docs,'s');after()},er)}
 function upd(kind,id,f,val){var a=kind==='v'?D.v:D.s,o=a.filter(function(x){return x.id===id})[0];if(!o)return;if(f==='pk')val=o.pk==='Picked'?'Pending':'Picked';o[f]=val;var u={};u[f]=val;wr((kind==='v'?'vehicles/':'stops/')+id,'update',u);if(kind==='s'){refreshCard(id);refreshK()}}
 function addV(){var id=uid(),o={d:date,t:Date.now(),vno:'',dn:'',dp:''};wr('vehicles/'+id,'set',o);o.id=id;SV.push(o);load();render();var q=document.querySelectorAll('.vrow input');if(q.length>=4)q[q.length-4].focus()}
 function addS(vid){var g=function(k){return $('#a_'+vid+'_'+k).value.trim()};if(!g('code')){toast('Location code daalo');return}var id=uid(),o={d:date,t:Date.now(),vid:vid,code:g('code'),loc:g('loc'),am:g('am'),city:g('city'),pk:'Pending',pb:'',dl:'Pending',db:'',pods:[]};wr('stops/'+id,'set',o);o.id=id;SS.push(o);load();render();var f=$('#a_'+vid+'_code');if(f)f.focus()}
@@ -196,12 +284,13 @@ function importOld(){var c=0;for(var i=0;i<localStorage.length;i++){var k=localS
 function days2(){var r=[],cs={},am={},m={};SS.forEach(function(s){if(s.city)cs[s.city]=1;if(s.am)am[s.am]=1;if(AC&&s.city!==AC)return;if(AG&&s.am!==AG)return;var o=m[s.d];if(!o){o=m[s.d]={d:s.d,n:0,pk:0,dl:0,pb:0,db:0,s:[]};r.push(o)}o.n++;o.s.push(s);if(s.pk==='Picked')o.pk++;if(s.dl==='Delivered')o.dl++;o.pb+=n(s.pb);o.db+=n(s.db)});r.forEach(function(o){o.df=o.pb-o.db});r.sort(function(a,b){return a.d<b.d?-1:1});return{r:r,cs:Object.keys(cs).sort(),am:Object.keys(am).sort()}}
 function rowsFor(pred){var rows=[['Date','Route','Vehicle No','Driver Name','Driver Number','Location Code','Location','AM','City','Pickup','Bags Picked','WH Delivery','Bags Delivered','Difference','POD Files']];SS.filter(function(s){return pred(s.d)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:byT(a,b)}).forEach(function(s){var v=SV.filter(function(x){return x.id===s.vid})[0]||{};rows.push([s.d,v.rt,v.vno,v.dn,v.dp,s.code,s.loc,s.am,s.city,s.pk==='Picked'?'Picked':'Pending',n(s.pb),s.dl,n(s.db),n(s.pb)-n(s.db),(s.pods||[]).length])});return rows}
 function pa(f,a,b){return f+'(&quot;'+a+'&quot;,&quot;'+b+'&quot;)'}
-function podIn(s){return (s.pods||[]).map(function(p){return '<div class="pd"><a href="/_blob/'+esc(p.id)+'" target="_blank" rel="noopener">'+esc(p.name||'POD')+'</a><button class="g" title="Download" onclick="'+pa('podDl',s.id,p.id)+'">&#11015;</button><button class="x" onclick="'+pa('podDel',s.id,p.id)+'">&#10005;</button></div>'}).join('')+'<label class="chip" style="cursor:pointer;display:inline-block;margin-top:6px">+ Upload POD<input type="file" accept="image/*,.pdf" multiple hidden onchange="podUp(&quot;'+s.id+'&quot;,this)"></label>'}
+function podIn(s){return (s.pods||[]).map(function(p){return '<div class="pd"><a href="'+esc(p.u||('/_blob/'+p.id))+'" target="_blank" rel="noopener">'+esc(p.name||'POD')+'</a><button class="g" title="Download" onclick="'+pa('podDl',s.id,p.id)+'">&#11015;</button><button class="x" onclick="'+pa('podDel',s.id,p.id)+'">&#10005;</button></div>'}).join('')+'<label class="chip" style="cursor:pointer;display:inline-block;margin-top:6px">+ Upload POD<input type="file" accept="image/*,.pdf" multiple hidden onchange="podUp(&quot;'+s.id+'&quot;,this)"></label>'}
 function podUI(s){return '<div class="lb">3. POD (photo / PDF)</div><div id="pod_'+s.id+'">'+podIn(s)+'</div>'}
 function refreshPod(id){var s=SS.filter(function(x){return x.id===id})[0],e=$('#pod_'+id);if(s&&e)e.innerHTML=podIn(s)}
-async function podUp(sid,inp){var fs=Array.prototype.slice.call(inp.files||[]);inp.value='';if(!fs.length)return;var AH=null;try{AH=window.claude&&await window.claude.use('assets')}catch(e){}if(!AH){toast('POD upload ke liye is artifact ka Contributor/Editor access chahiye');return}var s=SS.filter(function(x){return x.id===sid})[0];if(!s)return;toast('Uploading...');for(var i=0;i<fs.length;i++){var f=fs[i];if(f.size>20*1048576){toast(f.name+' 20 MB se badi hai');continue}try{var r=await AH.upload(f);s.pods=(s.pods||[]).concat([{id:r.id,name:f.name,ct:r.contentType}])}catch(e){toast('Upload nahi hua: '+((e&&(e.message||e.code))||''));return}}wr('stops/'+sid,'update',{pods:s.pods});refreshPod(sid);toast('POD save ho gaya')}
-async function podDl(sid,pid){var s=SS.filter(function(x){return x.id===sid})[0],p=((s&&s.pods)||[]).filter(function(x){return x.id===pid})[0];if(!p)return;var d=null;try{d=await window.claude.use('downloads')}catch(e){}if(!d){toast('Download yahan available nahi, file name pe click karke kholo');return}try{var r=await fetch('/_blob/'+pid),b=await r.blob(),nm=p.name||'POD',ct=p.ct||'';if(!/\.(png|jpe?g|webp|pdf)$/i.test(nm))nm+='.'+(ct.indexOf('pdf')>-1?'pdf':ct.indexOf('png')>-1?'png':ct.indexOf('webp')>-1?'webp':'jpg');await d.save({filename:nm,data:b})}catch(e){if(!e||e.code!=='declined')toast('Download nahi hua, file name pe click karke kholo')}}
-function podDel(sid,pid){ask('Ye POD hata dein?',function(){var s=SS.filter(function(x){return x.id===sid})[0];if(!s)return;s.pods=(s.pods||[]).filter(function(x){return x.id!==pid});wr('stops/'+sid,'update',{pods:s.pods});refreshPod(sid)})}
+function shrink(f){return new Promise(function(res){if(!/^image\//.test(f.type)||/gif|svg/.test(f.type)){res(f);return}var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var m=1800,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){res(b&&b.size<f.size?b:f)},'image/jpeg',.82)};im.onerror=function(){URL.revokeObjectURL(u);res(f)};im.src=u})}
+async function podUp(sid,inp){var fs=Array.prototype.slice.call(inp.files||[]);inp.value='';if(!fs.length)return;var s=SS.filter(function(x){return x.id===sid})[0];if(!s)return;toast('Uploading...');for(var i=0;i<fs.length;i++){var f=fs[i],b=await shrink(f);if(b.size>4*1048576){toast(f.name+' 4 MB se badi hai (photo chhoti karke daalo)');continue}try{var nm=f.name;if(b!==f&&!/\.jpe?g$/i.test(nm))nm=nm.replace(/\.[^.]+$/,'')+'.jpg';var r=await api('/api/upload',{method:'POST',headers:{'content-type':'application/octet-stream','x-filename':encodeURIComponent(nm),'x-ctype':b.type||f.type||'application/octet-stream'},body:b}),j=await r.json();s.pods=(s.pods||[]).concat([{id:j.id,name:nm,ct:j.contentType,u:j.url}])}catch(e){toast('Upload nahi hua: '+((e&&e.message)||''));return}}wr('stops/'+sid,'update',{pods:s.pods});refreshPod(sid);toast('POD save ho gaya')}
+async function podDl(sid,pid){var s=SS.filter(function(x){return x.id===sid})[0],p=((s&&s.pods)||[]).filter(function(x){return x.id===pid})[0];if(!p)return;var u=p.u||('/_blob/'+p.id);try{var r=await fetch(u),b=await r.blob(),nm=p.name||'POD',ct=p.ct||b.type||'';if(!/\.(png|jpe?g|webp|pdf)$/i.test(nm))nm+='.'+(ct.indexOf('pdf')>-1?'pdf':ct.indexOf('png')>-1?'png':ct.indexOf('webp')>-1?'webp':'jpg');var a=document.createElement('a'),ou=URL.createObjectURL(b);a.href=ou;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(ou)},4000)}catch(e){window.open(u,'_blank')}}
+function podDel(sid,pid){ask('Ye POD hata dein?',function(){var s=SS.filter(function(x){return x.id===sid})[0];if(!s)return;var p=(s.pods||[]).filter(function(x){return x.id===pid})[0];s.pods=(s.pods||[]).filter(function(x){return x.id!==pid});wr('stops/'+sid,'update',{pods:s.pods});refreshPod(sid);if(p&&p.u)api('/api/upload',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({url:p.u})}).catch(function(){})})}
 var VS='',VL=[],VR=[],VW={};
 function dlVW(t){var W=VW[t]||{},ks=Object.keys(W).sort(),rows=[[t==='d'?'Date':t==='m'?'Month':'Route','Vehicles Used','Vehicle Names','Vehicle-days','Locations','Pickups Done','Pickup Pending','Bags Picked','Bags Delivered','Difference']];ks.forEach(function(k){var x=W[k],vk=Object.keys(x.veh);rows.push([k,vk.length,vk.join(' | '),Object.keys(x.vd).length,x.n,x.pk,x.n-x.pk,x.pb,x.db,x.pb-x.db])});dlsave('pickup-vehicles-'+(t==='d'?'date':t==='m'?'month':'route')+'-wise.csv',rows)}
 function sv(i){var k=VL[i];VS=(VS===k?'':k);render()}
