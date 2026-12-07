@@ -1,11 +1,13 @@
+
 {
   "name": "pickup-delivery-crm",
   "version": "1.0.0",
   "private": true,
-  "description": "Pickup & Delivery CRM - static frontend + Vercel serverless API (Neon Postgres + Vercel Blob)",
-  "engines": { "node": ">=18" },
+  "description": "Pickup & Delivery CRM - JSON file storage on Vercel Blob",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
-    "@neondatabase/serverless": "^1.0.0",
-    "@vercel/blob": "^1.0.0"
+    "@vercel/blob": "^2.6.1"
   }
 }
